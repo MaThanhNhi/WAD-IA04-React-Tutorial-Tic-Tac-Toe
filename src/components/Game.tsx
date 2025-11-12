@@ -1,8 +1,11 @@
-import { type FC, useState, useEffect } from 'react';
-import { type CellValue, Board } from './Board';
+import { type FC, useState, useEffect } from "react";
+import { type CellValue, Board } from "./Board";
 
 // Helper to calculate move location from square index
-function getMoveLocation(prevSquares: CellValue[], nextSquares: CellValue[]): string {
+function getMoveLocation(
+  prevSquares: CellValue[],
+  nextSquares: CellValue[],
+): string {
   for (let i = 0; i < nextSquares.length; i++) {
     if (prevSquares[i] !== nextSquares[i]) {
       const row = Math.floor(i / 3) + 1; // 1-indexed
@@ -10,7 +13,7 @@ function getMoveLocation(prevSquares: CellValue[], nextSquares: CellValue[]): st
       return `(${row}, ${col})`;
     }
   }
-  return '';
+  return "";
 }
 
 export const Game: FC = () => {
@@ -19,15 +22,15 @@ export const Game: FC = () => {
   const [isAscending, setIsAscending] = useState(true); // Sort order state
   const [isDarkMode, setIsDarkMode] = useState(() => {
     // Initialize from DOM (set in main.tsx)
-    return document.documentElement.classList.contains('dark');
+    return document.documentElement.classList.contains("dark");
   });
-  
+
   const xIsNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove];
 
   // Persist theme preference
   useEffect(() => {
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
   }, [isDarkMode]);
 
   function handlePlay(nextSquares: CellValue[]) {
@@ -47,19 +50,20 @@ export const Game: FC = () => {
   function toggleTheme() {
     setIsDarkMode(!isDarkMode);
     // Toggle dark class on document element for Tailwind dark mode
-    document.documentElement.classList.toggle('dark');
+    document.documentElement.classList.toggle("dark");
   }
 
   // Build move list with locations
   const moves = history.map((squares, move) => {
-    const location = move > 0 ? getMoveLocation(history[move - 1], squares) : '';
+    const location =
+      move > 0 ? getMoveLocation(history[move - 1], squares) : "";
     const isCurrentMove = move === currentMove;
-    
+
     let description;
     if (move > 0) {
       description = `Go to move #${move} ${location}`;
     } else {
-      description = 'Go to game start';
+      description = "Go to game start";
     }
 
     // For current move, show a message instead of a button
@@ -102,7 +106,9 @@ export const Game: FC = () => {
   // Sort moves based on toggle
   const displayedMoves = isAscending ? moves : [...moves].reverse();
   return (
-    <div className={`min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300 ${isDarkMode ? 'dark' : ''}`}>
+    <div
+      className={`min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300 ${isDarkMode ? "dark" : ""}`}
+    >
       <div className="container mx-auto px-4 py-8">
         {/* Header with Theme Toggle */}
         <div className="flex justify-between items-center mb-8">
@@ -115,11 +121,23 @@ export const Game: FC = () => {
             aria-label="Toggle theme"
           >
             {isDarkMode ? (
-              <svg className="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
+              <svg
+                className="w-6 h-6 text-yellow-400"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                  clipRule="evenodd"
+                />
               </svg>
             ) : (
-              <svg className="w-6 h-6 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+              <svg
+                className="w-6 h-6 text-gray-700"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
                 <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
               </svg>
             )}
@@ -130,7 +148,11 @@ export const Game: FC = () => {
         <div className="flex flex-col lg:flex-row gap-8 items-start justify-center">
           {/* Game Board */}
           <div className="shrink-0">
-            <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
+            <Board
+              xIsNext={xIsNext}
+              squares={currentSquares}
+              onPlay={handlePlay}
+            />
           </div>
 
           {/* Game Info Panel */}
@@ -149,9 +171,9 @@ export const Game: FC = () => {
                            transition-all duration-200
                            shadow-sm hover:shadow-md
                            focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
-                aria-label={`Sort ${isAscending ? 'descending' : 'ascending'}`}
+                aria-label={`Sort ${isAscending ? "descending" : "ascending"}`}
               >
-                {isAscending ? '↓ Desc' : '↑ Asc'}
+                {isAscending ? "↓ Desc" : "↑ Asc"}
               </button>
             </div>
             <ol className="space-y-1 max-h-96 overflow-y-auto pr-2 custom-scrollbar">
@@ -162,7 +184,10 @@ export const Game: FC = () => {
 
         {/* Footer */}
         <div className="mt-12 text-center text-gray-600 dark:text-gray-400 text-sm">
-          <p>Web Application Development - IA04-React-Tutorial - Tic-Tac-Toe - HCMUS</p>
+          <p>
+            Web Application Development - IA04-React-Tutorial - Tic-Tac-Toe -
+            HCMUS
+          </p>
         </div>
       </div>
 
@@ -190,4 +215,4 @@ export const Game: FC = () => {
       `}</style>
     </div>
   );
-}
+};

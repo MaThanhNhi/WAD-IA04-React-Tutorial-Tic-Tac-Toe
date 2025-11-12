@@ -1,6 +1,6 @@
-import { type FC } from 'react';
+import { type FC } from "react";
 
-export type CellValue = 'X' | 'O' | null;
+export type CellValue = "X" | "O" | null;
 
 interface SquareProps {
   value: CellValue;
@@ -21,22 +21,22 @@ const Square: FC<SquareProps> = ({ value, onSquareClick, isWinning }) => {
         w-20 h-20 sm:w-24 sm:h-24 
         text-3xl sm:text-4xl font-bold
         border-2 
-        ${isWinning 
-          ? 'bg-green-200 dark:bg-green-700 border-green-400 dark:border-green-500' 
-          : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600'
+        ${
+          isWinning
+            ? "bg-green-200 dark:bg-green-700 border-green-400 dark:border-green-500"
+            : "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600"
         }
-        ${!value && !isWinning 
-          ? 'hover:bg-gray-100 dark:hover:bg-gray-700' 
-          : ''
+        ${
+          !value && !isWinning ? "hover:bg-gray-100 dark:hover:bg-gray-700" : ""
         }
         transition-all duration-200
         focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900
         disabled:cursor-not-allowed
-        ${value === 'X' ? 'text-blue-600 dark:text-blue-400' : 'text-red-600 dark:text-red-400'}
+        ${value === "X" ? "text-blue-600 dark:text-blue-400" : "text-red-600 dark:text-red-400"}
       `}
       onClick={onSquareClick}
       disabled={!!value}
-      aria-label={value ? `Square filled with ${value}` : 'Empty square'}
+      aria-label={value ? `Square filled with ${value}` : "Empty square"}
     >
       {value}
     </button>
@@ -44,7 +44,9 @@ const Square: FC<SquareProps> = ({ value, onSquareClick, isWinning }) => {
 };
 
 // Enhanced winner calculation that returns both winner and winning line positions
-function calculateWinner(squares: CellValue[]): { winner: CellValue; line: number[] } | null {
+function calculateWinner(
+  squares: CellValue[],
+): { winner: CellValue; line: number[] } | null {
   const lines = [
     [0, 1, 2],
     [3, 4, 5],
@@ -55,7 +57,7 @@ function calculateWinner(squares: CellValue[]): { winner: CellValue; line: numbe
     [0, 4, 8],
     [2, 4, 6],
   ];
-  
+
   for (let i = 0; i < lines.length; i++) {
     const [a, b, c] = lines[i];
     if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
@@ -67,7 +69,9 @@ function calculateWinner(squares: CellValue[]): { winner: CellValue; line: numbe
 
 // Check if the game is a draw (all squares filled, no winner)
 function isDraw(squares: CellValue[]): boolean {
-  return squares.every(square => square !== null) && !calculateWinner(squares);
+  return (
+    squares.every((square) => square !== null) && !calculateWinner(squares)
+  );
 }
 
 export const Board: FC<BoardProps> = ({ xIsNext, squares, onPlay }) => {
@@ -77,9 +81,9 @@ export const Board: FC<BoardProps> = ({ xIsNext, squares, onPlay }) => {
     }
     const nextSquares = squares.slice();
     if (xIsNext) {
-      nextSquares[i] = 'X';
+      nextSquares[i] = "X";
     } else {
-      nextSquares[i] = 'O';
+      nextSquares[i] = "O";
     }
     onPlay(nextSquares);
   }
@@ -88,14 +92,14 @@ export const Board: FC<BoardProps> = ({ xIsNext, squares, onPlay }) => {
   const winner = winnerData?.winner;
   const winningLine = winnerData?.line || [];
   const draw = isDraw(squares);
-  
+
   let status;
   if (winner) {
     status = `🎉 Winner: ${winner}`;
   } else if (draw) {
     status = "🤝 It's a draw!";
   } else {
-    status = `Next player: ${xIsNext ? 'X' : 'O'}`;
+    status = `Next player: ${xIsNext ? "X" : "O"}`;
   }
 
   return (
@@ -122,7 +126,4 @@ export const Board: FC<BoardProps> = ({ xIsNext, squares, onPlay }) => {
       </div>
     </div>
   );
-}
-
-// Export helper functions for use in Game component
-export { calculateWinner, isDraw };
+};
