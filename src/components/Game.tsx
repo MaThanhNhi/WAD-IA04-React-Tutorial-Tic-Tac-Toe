@@ -107,9 +107,9 @@ export const Game: FC = () => {
   const displayedMoves = isAscending ? moves : [...moves].reverse();
   return (
     <div
-      className={`min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300 ${isDarkMode ? "dark" : ""}`}
+      className={`min-h-screen flex flex-col bg-linear-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300 ${isDarkMode ? "dark" : ""}`}
     >
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 flex-1 flex flex-col">
         {/* Header with Theme Toggle */}
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-bold text-gray-800 dark:text-white">
@@ -145,7 +145,7 @@ export const Game: FC = () => {
         </div>
 
         {/* Game Layout */}
-        <div className="flex flex-col lg:flex-row gap-8 items-start justify-center">
+        <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-start lg:justify-center flex-1">
           {/* Game Board */}
           <div className="shrink-0">
             <Board
@@ -156,7 +156,7 @@ export const Game: FC = () => {
           </div>
 
           {/* Game Info Panel */}
-          <div className="w-full lg:w-80 bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 transition-colors duration-300">
+          <div className="w-full max-w-sm lg:max-w-none lg:w-80 bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 transition-colors duration-300">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
                 Move History
@@ -183,7 +183,7 @@ export const Game: FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-12 text-center text-gray-600 dark:text-gray-400 text-sm">
+        <div className="mt-8 text-center text-gray-600 dark:text-gray-400 text-sm">
           <p>
             Web Application Development - IA04-React-Tutorial - Tic-Tac-Toe -
             HCMUS
