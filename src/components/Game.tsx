@@ -1,5 +1,6 @@
 import { type FC, useState, useEffect } from "react";
-import { type CellValue, Board } from "./Board";
+import { Board } from "./Board";
+import { type CellValue } from "@/types";
 
 // Helper to calculate move location from square index
 function getMoveLocation(
